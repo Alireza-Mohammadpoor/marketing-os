@@ -1,102 +1,238 @@
 # Marketing OS
 
-AI-assisted marketing management and strategy platform (multi-business, SaaS-ready).
-**Current state: Phase 1 (foundation).** See "Status" for exactly what is implemented vs. verified.
+**An AI-powered marketing management and decision-support platform.**
 
-## Status (Phase 1)
+Marketing OS is a workspace-based application designed to help businesses organize their marketing operations, manage campaigns, track leads and tasks, and make more informed decisions with AI-assisted insights.
 
-| Area | Implemented | Verified |
-|---|---|---|
-| Next.js 15 / TS / Tailwind 3 project, shadcn-style UI primitives | Yes | No (not installed or built yet) |
-| Supabase email+password auth (login, signup, sign out, confirm-email callback) | Yes | No |
-| Route protection via middleware (signed-out -> /login) | Yes | No |
-| DB migration: profiles, workspaces, memberships, signup trigger, helper functions | Yes | No |
-| RLS policies + least-privilege grants for those tables | Yes | No |
-| App shell, sidebar, mobile drawer, dashboard, settings (read-only) | Yes | No |
-| RLS test script (`supabase/tests/foundation_rls.sql`) | Written | Not run |
-| Businesses, campaigns, tasks, calendar, leads | No (Phase 2) | - |
-| AI layer (GapGPT provider abstraction, decisions) | No (Phase 3) | - |
-| Analytics and reports | No (Phase 4) | - |
+The project combines a modern web application with a Python analytics service, using Supabase for authentication and data management.
 
-"Verified" means executed successfully. Nothing is verified yet: the code was written without the ability to install
-or run it. Use the checklist at the bottom.
+## Features
 
-## Windows (PowerShell) setup
+- **Workspace Management** — Organize marketing activities within a workspace.
+- **Business Management** — Create and manage business profiles.
+- **Campaign Management** — Organize campaigns and monitor their status.
+- **Task Management** — Track tasks, priorities, deadlines, and completion.
+- **Lead Management** — Manage leads and monitor their progress.
+- **AI Strategist** — Generate AI-assisted marketing reports and recommendations.
+- **Decision Center** — Review recommendations and support marketing decisions.
+- **Marketing Calendar** — Organize marketing activities over time.
+- **Analytics Dashboard** — Explore business, campaign, task, and lead insights.
+- **Access Control** — Supabase authentication and Row Level Security (RLS) for workspace data isolation.
 
-Requires Node.js 20+ (`node -v`).
+## Tech Stack
 
-```powershell
-# 1. Extract the zip (adjust the paths)
-Expand-Archive "$HOME\Downloads\marketing-os-phase1.zip" -DestinationPath "C:\Projects"
-cd C:\Projects\marketing-os
+### Frontend
+- Next.js 15
+- React
+- TypeScript
+- Tailwind CSS
+- Reusable UI components
 
-# 2. Install dependencies
+### Backend & Data
+- Supabase
+- PostgreSQL
+- Supabase Auth
+- Row Level Security (RLS)
+- Next.js Server Actions
+
+### AI Integration
+- OpenAI-compatible API integration
+- GapGPT provider configuration
+- AI-generated marketing reports and recommendations
+
+### Analytics Service
+- Python
+- FastAPI
+- Pydantic
+- Pytest
+
+## Architecture
+
+```text
+Marketing OS
+│
+├── Next.js Application
+│   ├── Authentication
+│   ├── Dashboard
+│   ├── Businesses
+│   ├── Campaigns
+│   ├── Tasks
+│   ├── Leads
+│   ├── AI Strategist
+│   ├── Decision Center
+│   ├── Marketing Calendar
+│   └── Analytics
+│
+├── Supabase
+│   ├── PostgreSQL Database
+│   ├── Authentication
+│   └── Row Level Security
+│
+└── Python Analytics API
+    ├── Metrics Calculation
+    └── Analytics Endpoints
+```
+
+## Analytics Metrics
+
+The Python analytics service includes calculations for:
+
+- Click-through rate (CTR)
+- Cost per click (CPC)
+- Cost per mille (CPM)
+- Cost per acquisition (CPA)
+- Return on ad spend (ROAS)
+- Conversion rate
+
+These metrics are calculated from campaign performance data. Their availability in the dashboard depends on the integration and availability of actual performance records.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+- Python 3.10+
+- A Supabase project
+- A compatible AI API provider
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Alireza-Mohammadpoor/marketing-os.git
+cd marketing-os
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
-
-# 3. Create your local env file
-Copy-Item .env.example .env.local
-notepad .env.local
 ```
 
-### >>> YOU MUST CONFIGURE SUPABASE HERE <<<
+### 3. Configure environment variables
 
-1. Create a project at https://supabase.com/dashboard.
-2. **Project Settings > API**: copy the Project URL into `NEXT_PUBLIC_SUPABASE_URL` and the `anon` (legacy) or
-   publishable key into `NEXT_PUBLIC_SUPABASE_ANON_KEY` in `.env.local`.
-3. **SQL Editor**: open `supabase/migrations/20261127000000_foundation.sql`, paste it, and run it.
-   (CLI alternative: `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.)
-4. **Authentication > URL Configuration**: Site URL `http://localhost:3000`; add redirect URL
-   `http://localhost:3000/auth/callback`.
-5. For quick local testing you may turn off **Authentication > Providers > Email > Confirm email**.
-   Leave it on if you want to test the confirmation flow.
+Create a `.env.local` file in the project root:
 
-`SUPABASE_SERVICE_ROLE_KEY` and all `GAPGPT_*` values are **not needed in Phase 1**. Leave them blank.
+```env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+GAPGPT_API_KEY=your_gapgpt_api_key
+GAPGPT_BASE_URL=your_gapgpt_base_url
+GAPGPT_MODEL=your_gapgpt_model
+```
+
+Never commit `.env.local` or expose API keys in the repository.
+
+### 4. Configure Supabase
+
+Apply the required database migrations from:
+
+```text
+supabase/migrations/
+```
+
+Make sure authentication and Row Level Security policies are configured for your Supabase project.
+
+### 5. Run the development server
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Python Analytics API
+
+The analytics service is located in:
+
+```text
+services/analytics-api/
+```
+
+Set up its environment:
+
+```bash
+cd services/analytics-api
+
+python -m venv .venv
+```
+
+Activate the virtual environment:
+
+**Windows PowerShell**
 
 ```powershell
-# 4. Run
-npm run typecheck
-npm run build
-npm run dev      # http://localhost:3000
+.\.venv\Scripts\Activate.ps1
 ```
 
-## Verification checklist (please run and report results)
+Install dependencies:
 
-1. `npm install` completes; `npm run typecheck` and `npm run build` pass.
-2. Visiting `/` while signed out lands on `/login`.
-3. Sign up -> (confirm email if enabled) -> sign in -> lands on `/dashboard` showing "<Your name>'s Workspace", role owner.
-4. Supabase **Table Editor**: one row each in `profiles`, `workspaces`, `workspace_members` for your user.
-5. SQL Editor: run `supabase/tests/foundation_rls.sql`; expect the notice "All foundation RLS checks passed."
-6. Sign out returns to `/login`; visiting `/dashboard` again redirects to `/login`.
-7. Resize the browser below 1024px: the menu button opens the navigation drawer.
+```bash
+pip install -r requirements.txt
+```
 
-## Architecture notes
+Run the API:
 
-- **Tenancy**: every user gets a personal workspace on signup (DB trigger). Every future business-owned table carries
-  `workspace_id` and uses `is_workspace_member()` / `has_workspace_role()` in its RLS policies.
-- **Least privilege**: clients can only SELECT workspace data, and update `profiles.full_name` / `workspaces.name`
-  (owner/admin only). Workspace creation and membership changes are not possible from the client.
-- **Auth**: server code uses `supabase.auth.getUser()` (validated), never an unvalidated session.
-- **Secrets**: only the URL and anon key are public. The service-role key is server-only and unused so far.
-- **Phase 1 decisions**: email+password auth; the active workspace is the user's oldest membership (a switcher comes
-  with invitations/multi-workspace); plan is a plain `text` column with no billing logic; dark mode follows the OS.
+```bash
+uvicorn app.main:app --reload
+```
 
-## Troubleshooting
+Run the tests:
 
-- "Missing or invalid Supabase environment variables": fill `.env.local`, then restart `npm run dev`.
-- "Your account has no workspace": you signed up before applying the migration. Apply it, then register a new user
-  (or delete the old user in Authentication > Users and sign up again).
+```bash
+python -m pytest
+```
 
-## Calendar and Analytics
-These notes replace the Phase 1 status above for these modules.
-- Apply migrations not yet applied, in filename order. New: `20261128000000_task_completed_at.sql` (Supabase SQL Editor, once). Never rerun applied ones.
-- Tests: `supabase/tests/task_completed_at.sql` (use a development project); `analytics_check.sql` is read-only.
-- No new environment variables. `npm test` needs Node 22.6+.
-- Dates use UTC; weeks start Monday. Archived records and archived businesses are excluded.
+## Testing
 
-## AI Strategist
-1. In your GapGPT account, create an API key. Set `GAPGPT_API_KEY`, `GAPGPT_BASE_URL=https://api.gapgpt.app/v1` and `GAPGPT_MODEL` (a model ID available to your account) in `.env.local`, then restart.
-2. Run migration `20261128010000_ai_strategist.sql` once, after the earlier ones.
-Source: https://gapgpt.app/platform-v2/docs/quickstart. `max_tokens` support for your model is not verified.
+Run the frontend test suite:
 
-## Decision Center
-Route `/decisions`. No new migration or environment variables; needs `20261128010000_ai_strategist.sql` applied.
+```bash
+npm test
+```
+
+Run TypeScript checks:
+
+```bash
+npx tsc --noEmit
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+## Security
+
+Security is an important part of the project architecture:
+
+- Supabase authentication
+- Workspace-level data isolation
+- PostgreSQL Row Level Security
+- Role-based authorization policies
+- Server-side handling of AI API credentials
+- Environment-based configuration
+
+## Project Status
+
+The core application features and production build are implemented.
+
+Further development can include:
+
+- Connecting campaign performance data to the analytics dashboard
+- Expanding reporting and visualization capabilities
+- Integrating predictive analytics
+- Improving deployment and production monitoring
+
+## Author
+
+**Alireza Mohammadpoor**
+
+- GitHub: [@Alireza-Mohammadpoor](https://github.com/Alireza-Mohammadpoor)
+- LinkedIn: [Alireza Mohammadpoor](https://www.linkedin.com/in/alireza-mohammadpoor/)
+
+---
+
+*Built as a practical project exploring the intersection of software engineering, marketing operations, analytics, and AI-assisted decision-making.*
