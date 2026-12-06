@@ -25,3 +25,7 @@ __pycache__/
 *.db
 *.sqlite3
 *.log
+
+# Internal security audit files
+marketing-os-security-*.txt
+security-*.txt
