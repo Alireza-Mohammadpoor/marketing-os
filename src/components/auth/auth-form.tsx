@@ -41,6 +41,16 @@ export function AuthForm({ mode }: { mode: 'login' | 'signup' }) {
           minLength={isLogin ? undefined : 8}
           required
         />
+		  {isLogin ? (
+  <div className="text-right">
+    <Link
+      href="/forgot-password"
+      className="text-sm font-medium text-foreground underline-offset-4 hover:underline"
+    >
+      Forgot password?
+    </Link>
+  </div>
+) : null}
         {!isLogin ? <p className="text-xs text-muted-foreground">At least 8 characters.</p> : null}
       </div>
 

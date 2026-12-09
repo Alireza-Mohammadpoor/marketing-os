@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
+import { PerformanceSection } from '@/components/analytics/performance-section';
 import { addDays, budgets, countBy, inRange, isDate, isOverdue, winRate } from '@/lib/insights/calc';
 import { loadInsights } from '@/lib/insights/data';
 
@@ -54,7 +55,8 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
   const grid = 'mb-6 grid gap-3 md:grid-cols-2';
   return (
     <>
-      <PageHeader title="Analytics" description="Current, non-archived records. The date range applies only to items labelled “in period”. Dates use UTC." />
+      <PageHeader title="Analytics" description="Current, non-archived records. The date range applies only to items labelled in period. Dates use UTC." />
+      <PerformanceSection />
       <form key={JSON.stringify(q)} className="mb-4 flex flex-wrap items-end gap-2">
         <label className="text-xs">From<input type="date" name="from" defaultValue={from} className={`block ${box}`} /></label>
         <label className="text-xs">To<input type="date" name="to" defaultValue={to} className={`block ${box}`} /></label>
@@ -69,7 +71,7 @@ export default async function Analytics({ searchParams }: { searchParams: Promis
         <Bars title="Campaigns by status" rows={countBy(campaigns, (c) => c.status)} />
         <Bars title="Campaign starts in period, by month" rows={countBy(campaigns.filter((c) => inRange(c.start_date, from, to)), (c) => c.start_date?.slice(0, 7))} />
         <Bars title="Campaigns by business" rows={perBusiness(campaigns)} />
-        <section className="rounded-lg border p-4 text-sm"><h3 className="mb-2 font-medium">Campaign budgets (all dates, business’s current currency)</h3>
+        <section className="rounded-lg border p-4 text-sm"><h3 className="mb-2 font-medium">Campaign budgets (all dates, businessâ€™s current currency)</h3>
           {campaigns.length === 0 ? <p>No matching campaigns.</p> : Object.entries(money).map(([c, m]) => <p key={c}>{c}: budget {m.budget ?? 'unavailable'} ({m.missingBudget} missing), spend {m.spend ?? 'unavailable'} ({m.missingSpend} missing)</p>)}
         </section>
       </div>}

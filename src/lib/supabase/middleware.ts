@@ -57,7 +57,14 @@ type CookieToSet = {
   options: CookieOptions;
 };
 
+// const AUTH_PAGES = ['/login', '/signup'];
+
 const AUTH_PAGES = ['/login', '/signup'];
+const PUBLIC_AUTH_PAGES = [
+  '/forgot-password',
+  '/reset-password',
+];
+
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -90,8 +97,17 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  const isAuthPage = AUTH_PAGES.includes(path);
-  const isPublic = isAuthPage || path.startsWith('/auth/');
+
+//   const isAuthPage = AUTH_PAGES.includes(path);
+//   const isPublic = isAuthPage || path.startsWith('/auth/');
+
+const isAuthPage = AUTH_PAGES.includes(path);
+const isPublic =
+  isAuthPage ||
+  PUBLIC_AUTH_PAGES.includes(path) ||
+  path.startsWith('/auth/');
+
+
 
   const redirectTo = (pathname: string) => {
     const url = request.nextUrl.clone();
